@@ -3,349 +3,578 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>San valentin para mi florecita</title>
+  <title>San Valentin para mi florecita</title>
 
-  <!-- VirtualSky (sin iframe) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+
   <script src="https://slowe.github.io/VirtualSky/stuquery.min.js"></script>
   <script src="https://slowe.github.io/VirtualSky/virtualsky.min.js"></script>
 
   <style>
-    :root{
-      --black:#07070A;
-      --gold:#D4AF37;
-      --silver:#CFCFCF;
-      --red:#C1121F;
-      --blue:#1D3557;
-      --pink:#FF4D8D;
-      --purple:#7B2CBF;
-      --fuchsia:#C2185B;
-
-      --glass: rgba(255,255,255,.06);
-      --glass2: rgba(255,255,255,.10);
-      --line: rgba(255,255,255,.12);
-      --border-gold: linear-gradient(45deg, #D4AF37, #FFF3B0, #B8860B);
+    :root {
+      --ink: #060a12;
+      --ink-soft: #0b1220;
+      --gold: #d9b25e;
+      --champagne: #f1dfb0;
+      --rose: #c9486d;
+      --rose-soft: #ff9ab4;
+      --ice: #dce8ff;
+      --line: rgba(255, 255, 255, 0.16);
+      --panel: rgba(10, 16, 30, 0.6);
+      --panel-strong: rgba(10, 16, 30, 0.78);
+      --ok: #8fd8b0;
+      --danger: #ff6b6b;
     }
 
-    *{box-sizing:border-box}
+    * { box-sizing: border-box; }
 
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    body {
+      margin: 0;
+      color: #fff;
+      font-family: "Manrope", sans-serif;
       background:
-        radial-gradient(circle at 18% 15%, rgba(194,24,91,.26), transparent 40%),
-        radial-gradient(circle at 85% 22%, rgba(123,44,191,.24), transparent 44%),
-        radial-gradient(circle at 60% 88%, rgba(29,53,87,.22), transparent 52%),
-        radial-gradient(circle at 35% 70%, rgba(193,18,31,.14), transparent 52%),
-        var(--black);
-      color:#fff;
-      min-height:100vh;
+        radial-gradient(circle at 14% 12%, rgba(201, 72, 109, 0.2), transparent 40%),
+        radial-gradient(circle at 82% 18%, rgba(217, 178, 94, 0.18), transparent 46%),
+        radial-gradient(circle at 72% 80%, rgba(88, 134, 210, 0.2), transparent 48%),
+        linear-gradient(155deg, var(--ink) 12%, var(--ink-soft) 100%);
+      min-height: 100vh;
     }
 
-    /* ====== ENCABEZADO ====== */
-    header{
-      max-width:1200px;
-      margin:0 auto;
-      padding:28px 18px 10px;
-      text-align:center;
-    }
-    h1{
-      margin:0 0 8px;
-      font-size:clamp(26px,4vw,42px);
-      letter-spacing:.6px;
-      background: linear-gradient(90deg,var(--gold),var(--pink),var(--purple),var(--gold));
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-      text-shadow: 0 0 20px rgba(212,175,55,.22);
-    }
-    p.sub{
-      margin:0 auto;
-      max-width:900px;
-      color:var(--silver);
-      line-height:1.45;
-      font-size:15px;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 15% 20%, rgba(255, 255, 255, 0.28), transparent 60%),
+        radial-gradient(2px 2px at 28% 74%, rgba(255, 255, 255, 0.22), transparent 60%),
+        radial-gradient(2px 2px at 76% 36%, rgba(255, 255, 255, 0.25), transparent 60%),
+        radial-gradient(2px 2px at 88% 82%, rgba(255, 255, 255, 0.22), transparent 60%);
+      opacity: 0.9;
     }
 
-    /* ====== LAYOUT ====== */
-    .wrap{
-      max-width:1200px;
-      margin:0 auto;
-      padding:18px;
-      display:grid;
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -12% -10%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(55% 38% at 22% 78%, rgba(96, 214, 176, 0.2), rgba(96, 214, 176, 0) 70%),
+        radial-gradient(58% 40% at 72% 74%, rgba(101, 171, 245, 0.16), rgba(101, 171, 245, 0) 72%),
+        radial-gradient(45% 28% at 48% 84%, rgba(172, 132, 237, 0.14), rgba(172, 132, 237, 0) 68%);
+      filter: blur(22px) saturate(115%);
+      opacity: 0.58;
+      transform-origin: 50% 80%;
+      animation: aurora-flow 18s ease-in-out infinite alternate;
+    }
+
+    .meteor-field {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .meteor {
+      --size: 2px;
+      --tail: 160px;
+      position: absolute;
+      top: -20%;
+      right: -15%;
+      width: var(--tail);
+      height: var(--size);
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 223, 168, 0.95), rgba(255, 255, 255, 0));
+      box-shadow: 0 0 16px rgba(255, 223, 168, 0.55);
+      transform: rotate(-25deg);
+      opacity: 0;
+      animation: meteor-rain 7.2s linear infinite;
+    }
+
+    .meteor:nth-child(1) { top: 6%; right: -18%; animation-delay: 0s; animation-duration: 6.5s; }
+    .meteor:nth-child(2) { top: 12%; right: -22%; animation-delay: 1.2s; animation-duration: 7.8s; }
+    .meteor:nth-child(3) { top: 18%; right: -24%; animation-delay: 2.6s; animation-duration: 8.5s; }
+    .meteor:nth-child(4) { top: 24%; right: -20%; animation-delay: 3.5s; animation-duration: 7.1s; }
+    .meteor:nth-child(5) { top: 30%; right: -26%; animation-delay: 4.8s; animation-duration: 8.1s; }
+    .meteor:nth-child(6) { top: 36%; right: -18%; animation-delay: 0.8s; animation-duration: 7.4s; }
+    .meteor:nth-child(7) { top: 42%; right: -25%; animation-delay: 5.5s; animation-duration: 8.2s; }
+    .meteor:nth-child(8) { top: 48%; right: -20%; animation-delay: 2.1s; animation-duration: 6.9s; }
+    .meteor:nth-child(9) { top: 54%; right: -23%; animation-delay: 3.9s; animation-duration: 7.7s; }
+    .meteor:nth-child(10) { top: 60%; right: -21%; animation-delay: 1.6s; animation-duration: 8.4s; }
+    .meteor:nth-child(11) { top: 66%; right: -27%; animation-delay: 4.1s; animation-duration: 7.3s; }
+    .meteor:nth-child(12) { top: 72%; right: -19%; animation-delay: 5.9s; animation-duration: 8.7s; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 20px;
+      animation: rise 700ms ease both;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 30px 22px 24px;
+      background: linear-gradient(130deg, rgba(10, 16, 30, 0.78), rgba(14, 24, 44, 0.72));
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      top: -160px;
+      right: -90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 178, 94, 0.28), transparent 72%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 0.95;
+      color: var(--champagne);
+      letter-spacing: 0.3px;
+      text-wrap: balance;
+    }
+
+    .intro {
+      margin: 0;
+      max-width: 880px;
+      color: #eaf0ff;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .cta {
+      margin-top: 14px;
+      font-weight: 800;
+      color: var(--rose-soft);
+      letter-spacing: 0.02em;
+    }
+
+    .layout {
+      margin-top: 18px;
+      display: grid;
       grid-template-columns: 380px 1fr;
-      gap:18px;
-    }
-    @media (max-width: 950px){
-      .wrap{grid-template-columns:1fr;}
+      gap: 18px;
     }
 
-    /* ====== TARJETAS ====== */
-    .panel, .viewer{
-      background: var(--glass);
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel,
+    .viewer {
       border-radius: 22px;
-      padding:16px;
-      border:1px solid rgba(255,255,255,.10);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 0 50px rgba(0,0,0,.60);
-      position:relative;
-      overflow:hidden;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.32);
+      position: relative;
+      overflow: hidden;
     }
 
-    /* Borde dorado */
-    .panel::before, .viewer::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      border-radius:22px;
-      padding:1px;
-      background: var(--border-gold);
-      -webkit-mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events:none;
-      opacity:.85;
+    .panel {
+      padding: 16px;
     }
 
-    .panel h2{
-      margin:2px 0 12px;
-      font-size:14px;
-      letter-spacing:.35px;
-      color:rgba(255,255,255,.78);
-      font-weight:700;
-      text-transform:uppercase;
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: #e7d6ad;
+      font-weight: 800;
     }
 
-    /* ====== FORM ====== */
-    .grid{
-      display:grid;
+    .grid {
+      display: grid;
       grid-template-columns: 1fr 1fr;
-      gap:10px;
+      gap: 10px;
     }
-    .field{
-      display:flex;
-      flex-direction:column;
-      gap:6px;
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    label{
-      font-size:12px;
-      color: rgba(255,77,141,.95);
-      letter-spacing:.2px;
+
+    .field.wide-field {
+      grid-column: 1 / -1;
     }
-    input, select, button{ font:inherit; }
-    input, select{
-      background: rgba(0,0,0,.58);
-      border:1px solid rgba(255,255,255,.12);
-      color:#fff;
-      padding:10px 10px;
+
+    label {
+      font-size: 12px;
+      color: #c8d4ef;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    input,
+    select,
+    button { font: inherit; }
+
+    input,
+    select {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 11px;
+      background: rgba(5, 8, 16, 0.75);
+      color: #fff;
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: rgba(217, 178, 94, 0.9);
+      box-shadow: 0 0 0 3px rgba(217, 178, 94, 0.2);
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .actions { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    button {
+      border: 0;
       border-radius: 14px;
-      outline:none;
-      transition: .25s ease;
-    }
-    input:focus, select:focus{
-      border-color: rgba(212,175,55,.85);
-      box-shadow: 0 0 0 3px rgba(212,175,55,.16), 0 0 18px rgba(212,175,55,.22);
-    }
-
-    /* ====== BOTONES ====== */
-    .actions{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:12px;
-      margin-top:14px;
-    }
-    @media (max-width: 420px){
-      .actions{grid-template-columns:1fr;}
+      padding: 11px 12px;
+      cursor: pointer;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: transform 140ms ease, filter 140ms ease, box-shadow 200ms ease;
     }
 
-    button{
-      width:100%;
-      border:none;
-      padding:12px 12px;
-      border-radius:16px;
-      cursor:pointer;
-      font-weight:700;
-      letter-spacing:.4px;
-      color:#fff;
-      transition: transform .08s ease, box-shadow .25s ease, filter .25s ease;
-      box-shadow: 0 0 18px rgba(255,77,141,.18);
-      overflow:hidden;
-      white-space:nowrap;
-      text-overflow:ellipsis;
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
     }
-    button:hover{
-      transform: translateY(-2px);
-      filter: brightness(1.05);
-      box-shadow: 0 0 28px rgba(212,175,55,.35);
-    }
-    button:active{ transform: translateY(0px); }
 
-    .btn-rose{
-      background: linear-gradient(135deg, rgba(193,18,31,.95), rgba(194,24,91,.95));
-    }
-    .btn-galaxy{
-      background: linear-gradient(135deg, rgba(29,53,87,.95), rgba(123,44,191,.95));
-    }
-    .btn-gold{
-      background: linear-gradient(135deg, rgba(212,175,55,.98), rgba(255,77,141,.92));
-      color:#120f07;
-      box-shadow: 0 0 22px rgba(212,175,55,.28);
-    }
-    .wide{ grid-column:1 / -1; }
+    button:active { transform: translateY(0); }
 
-    .note{
-      margin-top:12px;
-      font-size:12px;
-      color: rgba(255,255,255,.72);
-      line-height:1.45;
+    .btn-rose {
+      background: linear-gradient(135deg, #a62447, #d45077);
+      box-shadow: 0 10px 24px rgba(201, 72, 109, 0.28);
     }
-    .note code{
-      background: rgba(255,255,255,.10);
+
+    .btn-deep {
+      background: linear-gradient(135deg, #1b2c4f, #2e436f);
+      box-shadow: 0 10px 24px rgba(70, 110, 180, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #b78d3d, #e7bc6a);
+      color: #261802;
+      box-shadow: 0 12px 26px rgba(217, 178, 94, 0.3);
+    }
+
+    .wide { grid-column: 1 / -1; }
+
+    .meta {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #d3def6;
+      line-height: 1.5;
+    }
+
+    .meta code {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
       padding: 1px 6px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,.12);
     }
 
-    /* ====== VIEWER ====== */
-    .viewer{
-      padding:0;
-    }
-    .topbar{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:10px;
-      padding:12px 14px;
-      border-bottom:1px solid rgba(255,255,255,.10);
-      background: rgba(0,0,0,.22);
-    }
-    .topbar .title{
-      font-size:13px;
-      color: rgba(255,255,255,.78);
-      letter-spacing:.25px;
+    .status {
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 12px;
+      color: var(--ice);
     }
 
-    /* Contenedor fijo para evitar blur por resize */
-    #starmap{
-      width:100%;
-      height: 600px;
-      min-height: 600px;
-      position:relative;
-      overflow:hidden;
-      border-bottom-left-radius:22px;
-      border-bottom-right-radius:22px;
-    }
-    @media (max-width:950px){
-      #starmap{ height: 520px; min-height: 520px; }
-    }
-    canvas{ display:block; }
+    .status.error { color: var(--danger); }
+    .status.ok { color: var(--ok); }
 
-    /* Ocultar UI extra de VirtualSky (incluye ? / menú / fullscreen) */
+    .viewer {
+      background: var(--panel-strong);
+      padding: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .title {
+      font-size: 13px;
+      color: #ecf2ff;
+    }
+
+    #starmap {
+      width: 100%;
+      height: 620px;
+      min-height: 620px;
+      position: relative;
+      overflow: hidden;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+    }
+
+    @media (max-width: 980px) {
+      #starmap { height: 520px; min-height: 520px; }
+    }
+
+    canvas { display: block; }
+
+    .names-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 240ms ease;
+    }
+
+    .names-overlay.visible {
+      opacity: 1;
+    }
+
+    .constellation-line {
+      stroke: rgba(210, 228, 255, 0.75);
+      stroke-width: 1.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .constellation-star {
+      fill: #fff0d0;
+      filter: drop-shadow(0 0 7px rgba(255, 219, 145, 0.85));
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+
+    .constellation-label {
+      fill: rgba(255, 244, 220, 0.94);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 10px rgba(255, 225, 166, 0.45);
+    }
+
     #starmap .vs-controls,
     #starmap .vs-menu,
     #starmap .vs-actions,
     #starmap .vs-fullscreen,
     #starmap a,
-    #starmap button{
-      display:none !important;
-      visibility:hidden !important;
-      pointer-events:none !important;
+    #starmap button {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
     }
 
-    /* Preview tarjeta */
-    #cardPreview{
-      width:100%;
-      margin-top:12px;
-      border-radius:18px;
-      border:1px solid rgba(255,255,255,.12);
-      box-shadow: 0 0 34px rgba(212,175,55,.28);
-      display:none;
+    #cardPreview {
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 36px rgba(217, 178, 94, 0.22);
+      display: none;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      45% { opacity: 1; transform: scale(1.15); }
+      70% { opacity: 0.7; transform: scale(1); }
+    }
+
+    @keyframes meteor-rain {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(-25deg) scaleX(0.3);
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.95;
+      }
+      55% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translate3d(-140vw, 68vh, 0) rotate(-25deg) scaleX(1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes aurora-flow {
+      0% {
+        transform: translate3d(-2vw, 0, 0) scale(1) rotate(-1.2deg);
+        opacity: 0.48;
+      }
+      50% {
+        transform: translate3d(1.8vw, -1.4vh, 0) scale(1.06) rotate(0.9deg);
+        opacity: 0.62;
+      }
+      100% {
+        transform: translate3d(-1.4vw, 0.8vh, 0) scale(1.02) rotate(-0.4deg);
+        opacity: 0.53;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .container { animation: none; }
+      * { transition: none !important; }
+      .meteor { animation: none; opacity: 0; }
+      .constellation-star { animation: none; }
+      body::after { animation: none; }
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <h1>✨El cielo que fue testigo de lo nuestro✨</h1>
-    <p class="sub">
-      Así brillaban las estrellas cuando nuestra historia comenzó…
-      cada constelación guarda un pedacito de nosotros uwu💫
-    </p>
-
-    <p class="sub">
-      Mi amorcito precioso, te amo con la fuerza de mil soles y con el brillo de mil lunas cada dia de mi vida es hermoso desde que estoy a tu lado pues comprendo 
-      el sabor de la vida a travez de tus besos le das paz y sentido a mi vida pues no me imagino algo mejor que tu, clarooo solo que existan 2 de ti kjskjs
-      y siempre te voy a amar de todas las formas posibles, te amo demasiado mi florecita hermosa pues sin ti no sabria ni quien soy....
-
-    </p>
-    <p class="sub">
-      quieres ser mi san valentin?? jeje
-    </p>
-  </header>
-
-  <main class="wrap">
-    <section class="panel">
-      <h2>Configura tu cielo</h2>
-
-      <div class="grid">
-        <div class="field">
-          <label for="date">Fecha</label>
-          <input id="date" type="date" />
-        </div>
-        <div class="field">
-          <label for="time">Hora (local)</label>
-          <input id="time" type="time" step="60" />
-        </div>
-
-        <div class="field">
-          <label for="lat">Latitud</label>
-          <input id="lat" type="number" step="0.0001" />
-        </div>
-        <div class="field">
-          <label for="lon">Longitud</label>
-          <input id="lon" type="number" step="0.0001" />
-        </div>
-
-        <div class="field">
-          <label for="projection">Proyección</label>
-          <select id="projection">
-            <option value="stereo">stereo (recomendada)</option>
-            <option value="polar">polar</option>
-            <option value="lambert">lambert</option>
-            <option value="mollweide">mollweide</option>
-            <option value="equirectangular">equirectangular</option>
-            <option value="planechart">planechart</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="az">Azimut (0=N, 90=E)</label>
-          <input id="az" type="number" step="1" />
-        </div>
-      </div>
-
-      <div class="actions">
-        <button class="btn-rose" id="btnKnown">📍 Tihuatlán, Veracruz</button>
-        <button class="btn-galaxy" id="btnMet">✨ 12 Mar 2023</button>
-        <button class="btn-galaxy" id="btnGf">💙 17 Jun 2023</button>
-        <button class="btn-rose" id="btnUpdate">Actualizar</button>
-        <button class="btn-gold wide" id="btnCapture">📸 Capturar tarjeta (PNG)</button>
-      </div>
-
-      <p class="note">
-        Tip: para un look “póster”, usa <code>stereo</code> y pon la hora en la noche (por ejemplo 21:00).
+  <div class="meteor-field" aria-hidden="true">
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+    <span class="meteor"></span>
+  </div>
+  <div class="container">
+    <header>
+      <span class="eyebrow">Nuestro Mapa Estelar</span>
+      <h1>El cielo que fue testigo de lo nuestro</h1>
+      <p class="intro">
+        Asi brillaban las estrellas cuando nuestra historia comenzo. Cada constelacion guarda un pedacito de nosotros.
       </p>
+      <p class="intro">
+        Mi amorcito precioso, te amo con la fuerza de mil soles y el brillo de mil lunas. Cada dia desde que estoy contigo
+        tiene calma y sentido. No me imagino algo mejor que tu, salvo que existan dos de ti.
+      </p>
+      <p class="cta">Quieres ser mi San Valentin?</p>
+    </header>
 
-      <img id="cardPreview" alt="Tarjeta capturada" />
-    </section>
+    <main class="layout">
+      <section class="panel" aria-label="Configuracion del mapa estelar">
+        <h2 class="section-title">Configura Tu Cielo</h2>
 
-    <section class="viewer">
-      <div class="topbar">
-        <div class="title" id="caption">—</div>
-      </div>
-      <div id="starmap"></div>
-    </section>
-  </main>
+        <div class="grid">
+          <div class="field">
+            <label for="date">Fecha</label>
+            <input id="date" type="date" />
+          </div>
+          <div class="field">
+            <label for="time">Hora (local)</label>
+            <input id="time" type="time" step="60" />
+          </div>
+
+          <div class="field">
+            <label for="lat">Latitud</label>
+            <input id="lat" type="number" step="0.0001" />
+          </div>
+          <div class="field">
+            <label for="lon">Longitud</label>
+            <input id="lon" type="number" step="0.0001" />
+          </div>
+
+          <div class="field">
+            <label for="projection">Proyeccion</label>
+            <select id="projection">
+              <option value="stereo">stereo (recomendada)</option>
+              <option value="polar">polar</option>
+              <option value="lambert">lambert</option>
+              <option value="mollweide">mollweide</option>
+              <option value="equirectangular">equirectangular</option>
+              <option value="planechart">planechart</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="az">Azimut (0=N, 90=E)</label>
+            <input id="az" type="number" step="1" />
+          </div>
+
+          <div class="field">
+            <label for="nameA">Nombre 1</label>
+            <input id="nameA" type="text" maxlength="24" value="Nombre" />
+          </div>
+          <div class="field">
+            <label for="nameB">Nombre 2</label>
+            <input id="nameB" type="text" maxlength="24" value="Flor" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-rose" id="btnKnown" type="button">Tihuatlan, Veracruz</button>
+          <button class="btn-deep" id="btnMet" type="button">12 Mar 2023</button>
+          <button class="btn-deep" id="btnGf" type="button">17 Jun 2023</button>
+          <button class="btn-rose" id="btnUpdate" type="button">Actualizar</button>
+          <button class="btn-deep" id="btnPlayNight" type="button" aria-pressed="false">Reproducir noche</button>
+          <button class="btn-deep" id="btnNamesMode" type="button" aria-pressed="false">Constelacion nombres</button>
+          <button class="btn-gold wide" id="btnCapture" type="button">Capturar Tarjeta (PNG)</button>
+        </div>
+
+        <p class="meta">
+          Tip: para un look poster usa <code>stereo</code> y hora nocturna, por ejemplo <code>21:00</code>.
+        </p>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+        <img id="cardPreview" alt="Tarjeta capturada" />
+      </section>
+
+      <section class="viewer" aria-label="Vista del cielo">
+        <div class="topbar">
+          <div class="title" id="caption">-</div>
+        </div>
+        <div id="starmap"></div>
+      </section>
+    </main>
+  </div>
 
   <script>
     const DEFAULTS = {
@@ -358,37 +587,71 @@
 
     const DATES = {
       met: "2023-03-12",
-      gf:  "2023-06-17"
+      gf: "2023-06-17"
     };
 
     const dateEl = document.getElementById("date");
     const timeEl = document.getElementById("time");
-    const latEl  = document.getElementById("lat");
-    const lonEl  = document.getElementById("lon");
+    const latEl = document.getElementById("lat");
+    const lonEl = document.getElementById("lon");
     const projEl = document.getElementById("projection");
-    const azEl   = document.getElementById("az");
+    const azEl = document.getElementById("az");
+    const nameAEl = document.getElementById("nameA");
+    const nameBEl = document.getElementById("nameB");
 
     const captionEl = document.getElementById("caption");
     const mount = document.getElementById("starmap");
     const previewEl = document.getElementById("cardPreview");
+    const statusEl = document.getElementById("status");
+    const btnPlayNight = document.getElementById("btnPlayNight");
+    const btnNamesMode = document.getElementById("btnNamesMode");
 
-    function makeLocalDate(dateStr, timeStr){
+    const nightPlayer = {
+      isPlaying: false,
+      timer: null,
+      intervalMs: 900,
+      stepMinutes: 8
+    };
+
+    const namesConstellation = {
+      enabled: false
+    };
+
+    function makeLocalDate(dateStr, timeStr) {
       const [y, m, d] = dateStr.split("-").map(Number);
       const [hh, mm] = (timeStr || DEFAULTS.time).split(":").map(Number);
       return new Date(y, m - 1, d, hh, mm, 0);
     }
 
-    function renderSky(){
-      if(!dateEl.value) dateEl.value = DATES.gf;
+    function setStatus(message, type = "") {
+      statusEl.textContent = message;
+      statusEl.className = `status${type ? ` ${type}` : ""}`;
+    }
+
+    function clamp(value, min, max, fallback) {
+      if (Number.isNaN(value)) return fallback;
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function renderSky() {
+      if (!dateEl.value) dateEl.value = DATES.gf;
 
       const dateStr = dateEl.value;
       const timeStr = timeEl.value || DEFAULTS.time;
 
-      const lat = Number(latEl.value);
-      const lon = Number(lonEl.value);
-      const projection = projEl.value;
-      const az = Number(azEl.value);
+      let lat = Number(latEl.value);
+      let lon = Number(lonEl.value);
+      let az = Number(azEl.value);
 
+      lat = clamp(lat, -90, 90, DEFAULTS.lat);
+      lon = clamp(lon, -180, 180, DEFAULTS.lon);
+      az = clamp(az, 0, 360, DEFAULTS.az);
+
+      latEl.value = lat;
+      lonEl.value = lon;
+      azEl.value = az;
+
+      const projection = projEl.value;
       const clock = makeLocalDate(dateStr, timeStr);
 
       mount.innerHTML = "";
@@ -410,14 +673,176 @@
         gradient: true
       });
 
-      captionEl.textContent =
-        `Fecha: ${dateStr}  Hora: ${timeStr}  ·  Lat/Lon: ${lat}, ${lon}`;
+      captionEl.textContent = `Fecha: ${dateStr}  Hora: ${timeStr}  Lat/Lon: ${lat}, ${lon}`;
+      syncNamesConstellation();
+      if (nightPlayer.isPlaying) {
+        setStatus(`Reproduciendo noche... ${timeStr}`, "ok");
+      } else {
+        setStatus("Mapa actualizado.", "ok");
+      }
     }
 
-    // ====== CAPTURA TARJETA (SIN TEXTO ABAJO) ======
+    function formatDateParts(dateObj) {
+      const yyyy = dateObj.getFullYear();
+      const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const dd = String(dateObj.getDate()).padStart(2, "0");
+      const hh = String(dateObj.getHours()).padStart(2, "0");
+      const min = String(dateObj.getMinutes()).padStart(2, "0");
+      return { date: `${yyyy}-${mm}-${dd}`, time: `${hh}:${min}` };
+    }
+
+    function advanceNight() {
+      if (!dateEl.value) dateEl.value = DATES.gf;
+      if (!timeEl.value) timeEl.value = DEFAULTS.time;
+
+      const current = makeLocalDate(dateEl.value, timeEl.value);
+      current.setMinutes(current.getMinutes() + nightPlayer.stepMinutes);
+
+      const next = formatDateParts(current);
+      dateEl.value = next.date;
+      timeEl.value = next.time;
+      renderSky();
+    }
+
+    function stopNightPlayer() {
+      if (nightPlayer.timer) {
+        clearInterval(nightPlayer.timer);
+        nightPlayer.timer = null;
+      }
+      nightPlayer.isPlaying = false;
+      btnPlayNight.textContent = "Reproducir noche";
+      btnPlayNight.setAttribute("aria-pressed", "false");
+      setStatus("Modo reproducir noche en pausa.", "");
+    }
+
+    function startNightPlayer() {
+      if (nightPlayer.timer) clearInterval(nightPlayer.timer);
+      nightPlayer.isPlaying = true;
+      btnPlayNight.textContent = "Pausar noche";
+      btnPlayNight.setAttribute("aria-pressed", "true");
+      setStatus(`Reproduciendo noche... ${timeEl.value || DEFAULTS.time}`, "ok");
+      nightPlayer.timer = setInterval(advanceNight, nightPlayer.intervalMs);
+    }
+
+    function toggleNightPlayer() {
+      if (nightPlayer.isPlaying) {
+        stopNightPlayer();
+      } else {
+        startNightPlayer();
+      }
+    }
+
+    function escapeXml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i += 1) {
+        h ^= str.charCodeAt(i);
+        h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+      }
+      return h >>> 0;
+    }
+
+    function seedRandom(seed) {
+      let x = seed || 123456789;
+      return function rand() {
+        x ^= x << 13;
+        x ^= x >>> 17;
+        x ^= x << 5;
+        return ((x >>> 0) % 1000) / 1000;
+      };
+    }
+
+    function ensureNamesOverlay() {
+      let overlay = mount.querySelector("#namesOverlay");
+      if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "namesOverlay";
+        overlay.className = "names-overlay";
+        mount.appendChild(overlay);
+      }
+      return overlay;
+    }
+
+    function buildConstellationSVG(labelText) {
+      const seed = hashString(labelText);
+      const rand = seedRandom(seed);
+      const stars = [];
+      const totalStars = 16;
+      for (let i = 0; i < totalStars; i += 1) {
+        const t = i / (totalStars - 1);
+        const x = 90 + t * 900 + (rand() - 0.5) * 34;
+        const baseY = 410 - Math.sin(t * Math.PI) * 205;
+        const y = baseY + (rand() - 0.5) * 26;
+        const r = 1.6 + rand() * 1.9;
+        const delay = (rand() * 2.4).toFixed(2);
+        stars.push({ x, y, r, delay });
+      }
+
+      let lines = "";
+      for (let i = 0; i < stars.length - 1; i += 1) {
+        lines += `<line class="constellation-line" x1="${stars[i].x.toFixed(2)}" y1="${stars[i].y.toFixed(2)}" x2="${stars[i + 1].x.toFixed(2)}" y2="${stars[i + 1].y.toFixed(2)}"></line>`;
+      }
+
+      let circles = "";
+      for (let i = 0; i < stars.length; i += 1) {
+        circles += `<circle class="constellation-star" cx="${stars[i].x.toFixed(2)}" cy="${stars[i].y.toFixed(2)}" r="${stars[i].r.toFixed(2)}" style="animation-delay:${stars[i].delay}s"></circle>`;
+      }
+
+      return `
+        <svg viewBox="0 0 1080 620" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <path id="namesArcPath" d="M 120 435 Q 540 130 960 435"></path>
+          </defs>
+          ${lines}
+          ${circles}
+          <text class="constellation-label">
+            <textPath href="#namesArcPath" startOffset="50%" text-anchor="middle">${escapeXml(labelText)}</textPath>
+          </text>
+        </svg>
+      `;
+    }
+
+    function getNamesLabel() {
+      const a = (nameAEl.value || "").trim() || "Tu Nombre";
+      const b = (nameBEl.value || "").trim() || "Mi Florecita";
+      return `${a}  ✦  ${b}`;
+    }
+
+    function syncNamesConstellation() {
+      const overlay = ensureNamesOverlay();
+      if (!namesConstellation.enabled) {
+        overlay.classList.remove("visible");
+        overlay.innerHTML = "";
+        return;
+      }
+      const label = getNamesLabel();
+      overlay.innerHTML = buildConstellationSVG(label);
+      overlay.classList.add("visible");
+    }
+
+    function toggleNamesConstellation() {
+      namesConstellation.enabled = !namesConstellation.enabled;
+      btnNamesMode.setAttribute("aria-pressed", namesConstellation.enabled ? "true" : "false");
+      btnNamesMode.textContent = namesConstellation.enabled ? "Ocultar constelacion" : "Constelacion nombres";
+      syncNamesConstellation();
+      if (namesConstellation.enabled) {
+        setStatus(`Constelacion activa: ${getNamesLabel()}`, "ok");
+      } else {
+        setStatus("Constelacion de nombres desactivada.", "");
+      }
+    }
+
     function getSkyCanvas() {
       const c = mount.querySelector("canvas");
-      if (!c) throw new Error("No se encontró el canvas del mapa estelar.");
+      if (!c) throw new Error("No se encontro el canvas del mapa estelar.");
       return c;
     }
 
@@ -430,12 +855,12 @@
       out.height = height;
       const ctx = out.getContext("2d");
 
-      ctx.fillStyle = "#000";
+      ctx.fillStyle = "#04060b";
       ctx.fillRect(0, 0, width, height);
 
       const glow = ctx.createRadialGradient(width * 0.5, height * 0.25, 10, width * 0.5, height * 0.25, width * 0.9);
-      glow.addColorStop(0, "rgba(212,175,55,0.06)");
-      glow.addColorStop(0.35, "rgba(255,77,141,0.04)");
+      glow.addColorStop(0, "rgba(217,178,94,0.10)");
+      glow.addColorStop(0.36, "rgba(201,72,109,0.08)");
       glow.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
@@ -454,18 +879,15 @@
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.clip();
-
       ctx.drawImage(skyCanvas, sx, sy, s, s, cx - r, cy - r, circleSize, circleSize);
 
       const vign = ctx.createRadialGradient(cx, cy, r * 0.25, cx, cy, r);
       vign.addColorStop(0, "rgba(0,0,0,0)");
-      vign.addColorStop(1, "rgba(0,0,0,0.38)");
+      vign.addColorStop(1, "rgba(0,0,0,0.4)");
       ctx.fillStyle = vign;
       ctx.fillRect(cx - r, cy - r, circleSize, circleSize);
-
       ctx.restore();
 
-      // Doble aro (plateado + dorado sutil)
       ctx.save();
       ctx.strokeStyle = "rgba(255,255,255,0.85)";
       ctx.lineWidth = 3;
@@ -473,7 +895,7 @@
       ctx.arc(cx, cy, r + 12, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.strokeStyle = "rgba(212,175,55,0.65)";
+      ctx.strokeStyle = "rgba(217,178,94,0.74)";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(cx, cy, r + 28, 0, Math.PI * 2);
@@ -492,7 +914,6 @@
       a.remove();
     }
 
-    // ====== EVENTOS ======
     document.getElementById("btnKnown").addEventListener("click", () => {
       latEl.value = DEFAULTS.lat;
       lonEl.value = DEFAULTS.lon;
@@ -512,9 +933,19 @@
     });
 
     document.getElementById("btnUpdate").addEventListener("click", renderSky);
+    btnPlayNight.addEventListener("click", toggleNightPlayer);
+    btnNamesMode.addEventListener("click", toggleNamesConstellation);
 
-    [dateEl, timeEl, latEl, lonEl, projEl, azEl].forEach(el => {
+    [dateEl, timeEl, latEl, lonEl, projEl, azEl].forEach((el) => {
       el.addEventListener("change", renderSky);
+    });
+
+    [nameAEl, nameBEl].forEach((el) => {
+      el.addEventListener("input", () => {
+        if (namesConstellation.enabled) {
+          syncNamesConstellation();
+        }
+      });
     });
 
     document.getElementById("btnCapture").addEventListener("click", () => {
@@ -522,14 +953,14 @@
         const png = createStarCardPNG({ width: 1080, height: 1350, circleSize: 860, marginTop: 150 });
         previewEl.src = png;
         previewEl.style.display = "block";
-        const fname = `tarjeta-${dateEl.value || "fecha"}-${(timeEl.value || DEFAULTS.time).replace(":","")}.png`;
+        const fname = `tarjeta-${dateEl.value || "fecha"}-${(timeEl.value || DEFAULTS.time).replace(":", "")}.png`;
         downloadDataURL(png, fname);
+        setStatus("Tarjeta generada y descargada.", "ok");
       } catch (e) {
-        alert("No se pudo capturar la tarjeta: " + e.message);
+        setStatus(`No se pudo capturar la tarjeta: ${e.message}`, "error");
       }
     });
 
-    // Evita blur por cambios de tamaño: re-render al resize (debounce)
     let resizeTimer = null;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
@@ -538,13 +969,12 @@
       }, 180);
     });
 
-    // ====== INIT ======
     dateEl.value = DATES.gf;
     timeEl.value = DEFAULTS.time;
-    latEl.value  = DEFAULTS.lat;
-    lonEl.value  = DEFAULTS.lon;
+    latEl.value = DEFAULTS.lat;
+    lonEl.value = DEFAULTS.lon;
     projEl.value = DEFAULTS.projection;
-    azEl.value   = DEFAULTS.az;
+    azEl.value = DEFAULTS.az;
 
     renderSky();
   </script>
